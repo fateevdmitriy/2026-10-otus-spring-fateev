@@ -5,7 +5,6 @@ import org.springframework.shell.standard.ShellMethod;
 import org.springframework.shell.standard.ShellOption;
 import ru.otus.hw.domain.Student;
 import ru.otus.hw.service.LocalizedIOService;
-import ru.otus.hw.service.StudentService;
 import ru.otus.hw.service.TestRunnerService;
 
 @ShellComponent
@@ -13,15 +12,11 @@ public class AppShell {
 
     private final TestRunnerService testRunnerService;
 
-    private final StudentService studentService;
-
     private final LocalizedIOService ioService;
 
     public AppShell(TestRunnerService testRunnerService,
-                    StudentService studentService,
                     LocalizedIOService ioService) {
         this.testRunnerService = testRunnerService;
-        this.studentService = studentService;
         this.ioService = ioService;
     }
 
@@ -30,19 +25,7 @@ public class AppShell {
         testRunnerService.run();
     }
 
-    /*
-    @ShellMethod(value = "Login the student (firstName LastName)", key = {"login","l"})
-    public String loginOld(
-            @ShellOption(defaultValue = "AnyFirstName") String firstName,
-            @ShellOption(defaultValue = "AnyLastName") String lastName
-    ) {
-        Student currentStudent = studentService.determineCurrentStudent(firstName, lastName);
-        testRunnerService.setStudent(currentStudent);
-        return ioService.getMessage("AppShell.login.success", currentStudent.getFullName());
-    }
-    */
-
-    @ShellMethod(value = "Login the student (firstName LastName)", key = {"login","l"})
+    @ShellMethod(value = "Login the student: firstName LastName", key = {"login","l"})
     public String login(
             @ShellOption(defaultValue = ShellOption.NULL) String firstName,
             @ShellOption(defaultValue = ShellOption.NULL) String lastName
