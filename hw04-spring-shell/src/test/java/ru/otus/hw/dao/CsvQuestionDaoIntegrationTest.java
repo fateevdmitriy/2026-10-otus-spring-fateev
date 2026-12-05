@@ -56,7 +56,8 @@ class CsvQuestionDaoIntegrationTest {
         QuestionReadException exception = assertThrows(QuestionReadException.class, dao::findAll,
                 "Should throw QuestionReadException for missing file");
 
-        assertTrue(exception.getMessage().contains("CSV file"), "Exception message should contain 'CSV file'");
+        assertTrue(exception.getMessage().contains("CSV file"),
+                "Exception message should contain 'CSV file', but in fact: " + exception.getMessage());
     }
 
     private AppProperties createAppProperties() {
