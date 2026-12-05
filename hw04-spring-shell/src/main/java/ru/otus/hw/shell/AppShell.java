@@ -7,7 +7,6 @@ import ru.otus.hw.domain.Student;
 import ru.otus.hw.service.LocalizedIOService;
 import ru.otus.hw.service.StudentService;
 import ru.otus.hw.service.TestRunnerService;
-import ru.otus.hw.service.TestRunnerServiceImpl;
 
 @ShellComponent
 public class AppShell {
@@ -20,8 +19,7 @@ public class AppShell {
 
     public AppShell(TestRunnerService testRunnerService,
                     StudentService studentService,
-                    LocalizedIOService ioService)
-    {
+                    LocalizedIOService ioService) {
         this.testRunnerService = testRunnerService;
         this.studentService = studentService;
         this.ioService = ioService;
