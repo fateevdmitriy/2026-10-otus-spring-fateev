@@ -11,9 +11,11 @@ import ru.otus.hw.dao.QuestionDao;
 import ru.otus.hw.domain.Answer;
 import ru.otus.hw.domain.Question;
 import ru.otus.hw.domain.Student;
+import ru.otus.hw.domain.TestResult;
 
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -59,11 +61,18 @@ class TestServiceImplTest {
                 )
         ));
 
-        testService.executeTestFor(student);
+        TestResult testResult =  testService.executeTestFor(student);
 
         verify(localizedIOService).printFormattedLineLocalized("TestService.question.prefix", "What is 2 + 2?");
         verify(localizedIOService).printFormattedLine("%d. %s", 1, "3");
         verify(localizedIOService).printFormattedLine("%d. %s", 2, "4");
         verify(localizedIOService).printFormattedLine("%d. %s", 3, "5");
+
+        // проверяет, что в результате тот же студент
+        assertThat(testResult.getStudent()).isEqualTo(student);
+        // проверяет количество отвеченных вопросов
+        assertThat(testResult.getAnsweredQuestions()).hasSize(1);
+        // проверяет подсчёт правильных ответов
+        assertThat(testResult.getRightAnswersCount()).isEqualTo(1);
     }
 }
