@@ -1,0 +1,12 @@
+# Добавить сюда своих вопросов. Эту строку надо пропустить при настройке CsvToBean (withSkipLines)
+Есть ли жизнь на Марсе?;Это науке пока не известно%true|Конечно. Красные (НЛО) это с Марса. А зеленые (НЛО) с Венеры%false|Точно нет%false
+Как нужно загружать ресурс из jar в Java?;ClassLoader#geResourceAsStream или ClassPathResource#getInputStream%true|ClassLoader#geResource#getFile + FileReader%false|Wingardium Leviosa%false
+Какой предпочтительный способ реакции на исключения?;@SneakyThrow%false|e.printStackTrace()%false|Проброс дальше с предварительным оборачиванием в бизнес-исключение (например, QuestionReadException)%true|Игнорирование исключения%false
+Что означает аббревиатура JVM?;Java Verified Machine%false|Java Variable Manager%false|Java Virtual Machine%true
+Какое расширение файла у скомпилированных Java-классов?;.java%false|.class%true|.javac%false
+Какой принцип ООП позволяет одному классу получать свойства от другого?;Наследование%true|Инкапсуляция%false|Полиморфизм%false
+Какой из этих типов данных — целый тип, занимающий 8 байт памяти?;int%false|short%false|long%true
+Какое ключевое слово используется для создания экземпляра (объекта) класса?;create%false|new%true|object%false
+Для чего используется модификатор доступа private?;Чтобы переменная была доступна из любого пакета%false|Чтобы переменная была доступна только внутри своего класса%true|Чтобы переменная была видна подклассам%false
+Какая конструкция используется для обработки возможных ошибок во время выполнения программы?;try-catch%true|if-else%false|switch-case%false
+Какая команда используется для запуска Java-программы из командной строки?;run ClassName%false|java ClassName%true|start ClassName%false
