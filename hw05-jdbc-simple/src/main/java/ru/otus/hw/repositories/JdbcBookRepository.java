@@ -36,7 +36,9 @@ public class JdbcBookRepository implements BookRepository {
         try {
             Map<String, Object> params = Collections.singletonMap("id", id);
             String sql = "select id, title, author_id, genre_id from books where id = :id";
-            Book book = namedParameterJdbcOperations.queryForObject(sql, params, new BookRowMapper(authorRepository, genreRepository));
+            Book book = namedParameterJdbcOperations.queryForObject(sql, params,
+                    new BookRowMapper(authorRepository, genreRepository)
+            );
             return Optional.ofNullable(book);
         } catch (EmptyResultDataAccessException e) {
             return Optional.empty();
@@ -46,7 +48,8 @@ public class JdbcBookRepository implements BookRepository {
     @Override
     public List<Book> findAll() {
         String sql = "select id, title, author_id, genre_id from books";
-        return namedParameterJdbcOperations.query(sql, new BookRowMapper(authorRepository, genreRepository));
+        return namedParameterJdbcOperations.query(sql, new BookRowMapper(authorRepository, genreRepository)
+        );
     }
 
     @Override
