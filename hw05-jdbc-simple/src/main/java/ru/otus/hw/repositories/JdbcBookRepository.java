@@ -27,17 +27,16 @@ public class JdbcBookRepository implements BookRepository {
 
     private final NamedParameterJdbcOperations namedParameterJdbcOperations;
 
-    private final AuthorRepository authorRepository;
-
-    private final GenreRepository genreRepository;
-
     @Override
     public Optional<Book> findById(long id) {
         try {
             Map<String, Object> params = Collections.singletonMap("id", id);
-            String sql = "select id, title, author_id, genre_id from books where id = :id";
+            String sql = "select b.id, b.title, b.author_id, a.full_name, b.genre_id, g.name from books b " +
+                    "left join authors a on b.author_id = a.id " +
+                    "left join genres g on b.genre_id = g.id " +
+                    "where b.id = :id";
             Book book = namedParameterJdbcOperations.queryForObject(sql, params,
-                    new BookRowMapper(authorRepository, genreRepository)
+                    new BookRowMapper()
             );
             return Optional.ofNullable(book);
         } catch (EmptyResultDataAccessException e) {
@@ -47,8 +46,11 @@ public class JdbcBookRepository implements BookRepository {
 
     @Override
     public List<Book> findAll() {
-        String sql = "select id, title, author_id, genre_id from books";
-        return namedParameterJdbcOperations.query(sql, new BookRowMapper(authorRepository, genreRepository)
+        String sql = "select b.id, b.title, b.author_id, a.full_name, b.genre_id, g.name from books b " +
+                "left join authors a on b.author_id = a.id " +
+                "left join genres g on b.genre_id = g.id " +
+                "order by b.id";
+        return namedParameterJdbcOperations.query(sql, new BookRowMapper()
         );
     }
 
@@ -102,27 +104,21 @@ public class JdbcBookRepository implements BookRepository {
         return new MapSqlParameterSource(params);
     }
 
-    @RequiredArgsConstructor
     private static class BookRowMapper implements RowMapper<Book> {
-        private final AuthorRepository authorRepository;
-
-        private final GenreRepository genreRepository;
 
         @Override
         public Book mapRow(ResultSet rs, int rowNum) throws SQLException {
             long id = rs.getLong("id");
             String title = rs.getString("title");
             long authorId = rs.getLong("author_id");
+            String authorName = rs.getString("full_name");
             long genreId = rs.getLong("genre_id");
-            Optional<Author> authorOptional = authorRepository.findById(authorId);
-            if (authorOptional.isEmpty()) {
-                throw new EntityNotFoundException("Author with id " + authorId + " not found for book with id " + id);
-            }
-            Optional<Genre> genreOptional = genreRepository.findById(genreId);
-            if (genreOptional.isEmpty()) {
-                throw new EntityNotFoundException("Genre with id " + genreId + " not found for book with id " + id);
-            }
-            return new Book(id, title, authorOptional.get(), genreOptional.get());
+            String genreName = rs.getString("name");
+
+            Author author = new Author(authorId, authorName);
+            Genre genre = new Genre(genreId, genreName);
+
+            return new Book(id, title, author, genre);
         }
     }
 }
