@@ -24,7 +24,7 @@ public class JdbcAuthorRepository implements AuthorRepository {
 
     @Override
     public List<Author> findAll() {
-        String sql = "select id, full_name from authors";
+        String sql = "select id, full_name from authors order by id";
         return namedParameterJdbcOperations.query(sql, new AuthorRowMapper());
     }
 

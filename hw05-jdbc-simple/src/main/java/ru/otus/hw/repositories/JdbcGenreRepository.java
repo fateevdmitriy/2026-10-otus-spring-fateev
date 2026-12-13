@@ -22,7 +22,7 @@ public class JdbcGenreRepository implements GenreRepository {
 
     @Override
     public List<Genre> findAll() {
-        String sql = "select id, name from genres";
+        String sql = "select id, name from genres order by id";
         return namedParameterJdbcOperations.query(sql, new GenreRowMapper());
     }
 
