@@ -19,14 +19,21 @@ public class JpaCommentRepository implements CommentRepository {
 
     @Override
     public Optional<BookComment> findById(long id) {
-        BookComment comment = entityManager.find(BookComment.class, id);
-        return Optional.ofNullable(comment);
+        return entityManager.createQuery(
+                        "select distinct c from BookComment c " +
+                        "left join fetch c.book " +
+                        "where c.id = :id", BookComment.class)
+                .setParameter("id", id)
+                .getResultStream()
+                .findFirst();
     }
 
     @Override
     public List<BookComment> findByBookId(long bookId) {
         return entityManager.createQuery(
-                        "select c from BookComment c where c.book.id = :bookId order by c.id",
+                        "select distinct c from BookComment c " +
+                        "left join fetch c.book " +
+                        "where c.book.id = :bookId order by c.id",
                         BookComment.class)
                 .setParameter("bookId", bookId)
                 .getResultList();
