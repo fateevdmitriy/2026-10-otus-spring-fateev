@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.shell.standard.ShellComponent;
 import org.springframework.shell.standard.ShellMethod;
 import ru.otus.hw.converters.BookConverter;
+import ru.otus.hw.converters.CommentConverter;
 import ru.otus.hw.services.BookService;
 
 import java.util.stream.Collectors;
@@ -16,6 +17,8 @@ public class BookCommands {
     private final BookService bookService;
 
     private final BookConverter bookConverter;
+
+    private final CommentConverter commentConverter;
 
     @ShellMethod(value = "Find all books", key = "ab")
     public String findAllBooks() {
@@ -49,5 +52,14 @@ public class BookCommands {
     @ShellMethod(value = "Delete book by id", key = "bdel")
     public void deleteBook(long id) {
         bookService.deleteById(id);
+    }
+
+    // bcmnts 1
+    @ShellMethod(value = "Find all comments for a book", key = "bcmnts")
+    public String findBookComments(long bookId) {
+        return bookService.findCommentsByBookId(bookId)
+                .stream()
+                .map(commentConverter::commentToString)
+                .collect(Collectors.joining("," + System.lineSeparator()));
     }
 }
