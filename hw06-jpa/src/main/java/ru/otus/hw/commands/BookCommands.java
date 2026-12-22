@@ -5,8 +5,10 @@ import org.springframework.shell.standard.ShellComponent;
 import org.springframework.shell.standard.ShellMethod;
 import ru.otus.hw.converters.BookConverter;
 import ru.otus.hw.converters.CommentConverter;
+import ru.otus.hw.models.BookComment;
 import ru.otus.hw.services.BookService;
 
+import java.util.List;
 import java.util.stream.Collectors;
 
 @SuppressWarnings({"SpellCheckingInspection", "unused"})
@@ -37,6 +39,9 @@ public class BookCommands {
     // bins newBook 1 1
     @ShellMethod(value = "Insert book", key = "bins")
     public String insertBook(String title, long authorId, long genreId) {
+        if (title == null || title.isBlank()) {
+            return "Book title can't be empty";
+        }
         var savedBook = bookService.insert(title, authorId, genreId);
         return bookConverter.bookToString(savedBook);
     }
@@ -44,6 +49,9 @@ public class BookCommands {
     // bupd 4 editedBook 3 2
     @ShellMethod(value = "Update book", key = "bupd")
     public String updateBook(long id, String title, long authorId, long genreId) {
+        if (title == null || title.isBlank()) {
+            return "Book title can't be empty";
+        }
         var savedBook = bookService.update(id, title, authorId, genreId);
         return bookConverter.bookToString(savedBook);
     }
@@ -57,8 +65,11 @@ public class BookCommands {
     // bcmnts 1
     @ShellMethod(value = "Find all comments for a book", key = "bcmnts")
     public String findBookComments(long bookId) {
-        return bookService.findCommentsByBookId(bookId)
-                .stream()
+        var comments = bookService.findCommentsByBookId(bookId);
+        if (comments.isEmpty()) {
+            return "No comments found for book with id %d".formatted(bookId);
+        }
+        return comments.stream()
                 .map(commentConverter::commentToString)
                 .collect(Collectors.joining("," + System.lineSeparator()));
     }
