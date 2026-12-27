@@ -44,7 +44,7 @@ class CommentServiceIntegrationTest {
         assertThat(found).isPresent();
         BookComment commentFromService = found.get();
 
-        // book в BookComment - LAZY, проверяем что LazyInitializationException не бросается
+        // @EntityGraph на findById загружает book через JOIN FETCH
         assertThatCode(() -> {
             commentFromService.getBook().getId();
             commentFromService.getBook().getTitle();
@@ -66,7 +66,7 @@ class CommentServiceIntegrationTest {
         // Assert
         assertThat(comments).hasSize(2);
 
-        // Проверяем что LAZY book загружен корректно
+        // @EntityGraph на findByBookId загружает book через JOIN FETCH
         for (BookComment comment : comments) {
             assertThatCode(() -> {
                 comment.getBook().getId();

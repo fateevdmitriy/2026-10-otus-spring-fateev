@@ -38,10 +38,10 @@ class BookServiceIntegrationTest {
         Genre genre = entityManager.persistFlushFind(new Genre(0, "Genre_1"));
         Book book = entityManager.persistFlushFind(new Book(0, "Book_1", author, genre));
 
-        // Act - сервис возвращает detached entities
+        // Act
         Optional<Book> found = bookService.findById(book.getId());
 
-        // Assert - ленивые связи загружены JOIN FETCH, LazyInitializationException не бросается
+        // Assert - @EntityGraph загружает author и genre через JOIN FETCH
         assertThat(found).isPresent();
         Book bookFromService = found.get();
 
@@ -94,7 +94,7 @@ class BookServiceIntegrationTest {
         assertThat(comments).hasSize(2);
         BookComment commentFromService = comments.get(0);
 
-        // book в BookComment - LAZY, но загружен через JOIN в findByBookId
+        // @EntityGraph на findByBookId загружает book через JOIN FETCH
         assertThatCode(() -> {
             commentFromService.getBook().getId();
         }).doesNotThrowAnyException();
