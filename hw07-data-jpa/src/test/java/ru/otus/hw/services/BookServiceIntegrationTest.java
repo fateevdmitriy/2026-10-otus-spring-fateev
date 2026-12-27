@@ -20,7 +20,7 @@ import static org.assertj.core.api.Assertions.assertThatCode;
 
 @DisplayName("Интеграционные тесты BookService")
 @DataJpaTest
-@Import({BookServiceImpl.class, CommentServiceImpl.class})
+@Import({BookServiceImpl.class})
 @Transactional
 class BookServiceIntegrationTest {
 
