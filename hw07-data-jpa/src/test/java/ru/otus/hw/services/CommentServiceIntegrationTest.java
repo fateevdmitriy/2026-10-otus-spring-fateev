@@ -14,10 +14,6 @@ import ru.otus.hw.models.Genre;
 import ru.otus.hw.repositories.AuthorRepository;
 import ru.otus.hw.repositories.CommentRepository;
 import ru.otus.hw.repositories.GenreRepository;
-import ru.otus.hw.repositories.JpaAuthorRepository;
-import ru.otus.hw.repositories.JpaBookRepository;
-import ru.otus.hw.repositories.JpaCommentRepository;
-import ru.otus.hw.repositories.JpaGenreRepository;
 
 import java.util.List;
 
@@ -27,9 +23,7 @@ import static org.assertj.core.api.Assertions.assertThatCode;
 @DisplayName("Интеграционные тесты CommentService")
 @DataJpaTest
 @Transactional
-@Import({CommentServiceImpl.class,
-        JpaBookRepository.class, JpaAuthorRepository.class,
-        JpaGenreRepository.class, JpaCommentRepository.class})
+@Import({CommentServiceImpl.class})
 class CommentServiceIntegrationTest {
 
     @Autowired

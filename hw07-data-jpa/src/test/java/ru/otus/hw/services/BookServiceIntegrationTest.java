@@ -12,14 +12,8 @@ import ru.otus.hw.models.Book;
 import ru.otus.hw.models.BookComment;
 import ru.otus.hw.models.Genre;
 import ru.otus.hw.repositories.AuthorRepository;
-import ru.otus.hw.repositories.BookRepository;
 import ru.otus.hw.repositories.CommentRepository;
 import ru.otus.hw.repositories.GenreRepository;
-import ru.otus.hw.repositories.JpaAuthorRepository;
-import ru.otus.hw.repositories.JpaBookRepository;
-import ru.otus.hw.repositories.JpaCommentRepository;
-import ru.otus.hw.repositories.JpaGenreRepository;
-import ru.otus.hw.services.CommentServiceImpl;
 
 import java.util.List;
 import java.util.Optional;
@@ -29,9 +23,7 @@ import static org.assertj.core.api.Assertions.assertThatCode;
 
 @DisplayName("Интеграционные тесты BookService")
 @DataJpaTest
-@Import({BookServiceImpl.class, CommentServiceImpl.class,
-        JpaBookRepository.class, JpaAuthorRepository.class,
-        JpaGenreRepository.class, JpaCommentRepository.class})
+@Import({BookServiceImpl.class, CommentServiceImpl.class})
 @Transactional
 class BookServiceIntegrationTest {
 
