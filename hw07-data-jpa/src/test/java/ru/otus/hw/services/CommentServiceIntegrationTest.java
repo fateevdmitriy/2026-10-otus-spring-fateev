@@ -11,9 +11,6 @@ import ru.otus.hw.models.Author;
 import ru.otus.hw.models.Book;
 import ru.otus.hw.models.BookComment;
 import ru.otus.hw.models.Genre;
-import ru.otus.hw.repositories.AuthorRepository;
-import ru.otus.hw.repositories.CommentRepository;
-import ru.otus.hw.repositories.GenreRepository;
 
 import java.util.List;
 
@@ -31,15 +28,6 @@ class CommentServiceIntegrationTest {
 
     @Autowired
     private TestEntityManager entityManager;
-
-    @Autowired
-    private AuthorRepository authorRepository;
-
-    @Autowired
-    private GenreRepository genreRepository;
-
-    @Autowired
-    private CommentRepository commentRepository;
 
     @Test
     @DisplayName("findById должен загружать comment с book без LazyInitializationException")
